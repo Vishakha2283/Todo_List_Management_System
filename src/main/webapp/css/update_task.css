@@ -1,0 +1,185 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height: 100vh;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container{
+    width: 900px;
+    height: 600px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* LEFT SECTION */
+
+.left-section{
+    width: 45%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-section h1{
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.left-section p{
+    font-size: 18px;
+    line-height: 28px;
+}
+
+/* RIGHT SECTION */
+
+.form-container{
+    width: 55%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-container h2{
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+    font-size: 32px;
+}
+
+/* INPUT BOX */
+
+.input-box{
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* INPUT FIELD */
+
+.input-box input{
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+}
+
+/* TEXTAREA */
+
+.textarea-box{
+    position: relative;
+}
+
+.textarea-box textarea{
+    width: 100%;
+    padding: 20px 10px 10px 10px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    resize: none;
+    font-size: 16px;
+    background: transparent;
+}
+
+/* SELECT DROPDOWN */
+
+.input-box select{
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+}
+
+/* LABEL */
+
+.input-box label{
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    color: gray;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+/* INPUT FLOAT EFFECT */
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label{
+    top: -10px;
+    font-size: 13px;
+    color: #667eea;
+}
+
+/* TEXTAREA LABEL */
+
+.textarea-box label{
+    position: absolute;
+    left: 10px;
+    top: 18px;
+    color: gray;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+/* TEXTAREA FLOAT EFFECT */
+
+.textarea-box textarea:focus ~ label,
+.textarea-box textarea:valid ~ label{
+    top: -10px;
+    font-size: 13px;
+    color: #667eea;
+}
+
+/* BUTTON */
+
+button{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.03);
+}
+
+/* LOGIN TEXT */
+
+.login-text{
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+}
+
+.login-text a{
+    text-decoration: none;
+    color: #667eea;
+    font-weight: bold;
+}
