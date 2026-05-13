@@ -24,7 +24,7 @@ public class TaskDao
 		boolean status=false;
 		try
 		{
-			String sql="insert into tasks(user_id,task_title,task_description,priority,status,deadline) values(?,?,?,?,?)";
+			String sql="insert into tasks(user_id,task_title,task_description,priority,status,deadline) values(?,?,?,?,?,?)";
 			
 			PreparedStatement ps=con.prepareStatement(sql);
 			
@@ -58,7 +58,7 @@ public class TaskDao
 		
 		try
 		{
-			String sql="select *from tasks";
+			String sql="select * from tasks";
 			
 			PreparedStatement ps=con.prepareStatement(sql);
 			

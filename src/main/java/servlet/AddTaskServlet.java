@@ -20,6 +20,7 @@ public class AddTaskServlet extends HttpServlet {
 
 		int user_id =
 		(Integer)session.getAttribute("user_id");
+		System.out.println(session.getAttribute("user_id"));
 		
 		String task_title = request.getParameter("task_title");
 		String task_description = request.getParameter("task_description");
@@ -27,7 +28,7 @@ public class AddTaskServlet extends HttpServlet {
 		String status = request.getParameter("status");
 		String deadline = request.getParameter("deadline");
 		
-		Task t=new Task(0, user_id, task_title,task_description,priority,status,deadline);
+		Task t=new Task(user_id, 0, task_title,task_description,priority,status,deadline);
 		
 		TaskDao dao=new TaskDao();
 		

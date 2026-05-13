@@ -69,7 +69,7 @@ public class UserDao
 			{
 				u = new User();
 				
-				u.setId(rs.getInt("id"));
+				u.setId(rs.getInt("user_id"));
 				u.setName(rs.getString("name"));
 				u.setEmail(rs.getString("email"));
                 u.setPassword(rs.getString("password"));

@@ -18,26 +18,29 @@ public class LoginServlet extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		String email=request.getParameter("email");
-		String password=request.getParameter("password");
-		
-		UserDao dao=new UserDao();
-		
-		User u=dao.loginUser(email, password);
+		String email = request.getParameter("email");
+		String password = request.getParameter("password");
+
+		UserDao dao = new UserDao();
+
+		User u = dao.loginUser(email, password);
+
 		System.out.println(u);
-		if(u != null)
-		{
-			HttpSession session=request.getSession();
-			
+
+		if (u != null) {
+
+			HttpSession session = request.getSession();
+
+			// store full user object
 			session.setAttribute("user", u);
-			/*
-			 * RequestDispatcher r=request.getRequestDispatcher("home.html");
-			 * r.forward(request, response);
-			 */
+
+			// store user id separately
+			session.setAttribute("user_id", u.getId());
+
 			response.sendRedirect("home.html");
-		}
-		else
-		{
+
+		} else {
+
 			response.getWriter().println("Invalid Email or Password");
 		}
 	}
