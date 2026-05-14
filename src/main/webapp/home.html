@@ -7,63 +7,85 @@
 </head>
 <body>
 
- <!-- NAVBAR -->
+	<!-- NAVBAR -->
 
-    <div class="navbar">
+	<div class="navbar">
 
-        <div class="logo">
-            ToDo List Manager
-        </div>
+		<div class="logo">ToDo List Manager</div>
 
-        <div class="nav-links">
+		<form action="searchtask" method="get" class="search-box">
 
-            <a href="add_task.html">
-                Add Task
-            </a>
+			<input type="text" name="keyword" placeholder="Search tasks...">
 
-            <a href="viewtask">
-                View Tasks
-            </a>
+			<button type="submit">Search</button>
 
-            <a href="logout">
-                Logout
-            </a>
+		</form>
 
-        </div>
+		<div class="nav-links">
 
-    </div>
+			<a href="add_task.html"> Add Task </a> <a href="viewtask"> View
+				Tasks </a> <a href="logout"> Logout </a>
 
-    <!-- DASHBOARD CONTENT -->
+		</div>
 
-    <div class="dashboard-container">
+	</div>
 
-        <div class="welcome-box">
+	<form action="filtertask" method="get" class="filter-box">
 
-            <h1>Welcome to Dashboard</h1>
+		<select name="priority">
 
-            <p>
-                Manage your daily tasks efficiently,
-                track deadlines, update progress,
-                and stay productive.
-            </p>
+			<option value="">Priority</option>
 
-            <div class="button-group">
+			<option>High</option>
 
-                <a href="add_task.html">
-                    <button>Add New Task</button>
-                </a>
+			<option>Medium</option>
 
-                <a href="viewtask">
-                    <button class="view-btn">
-                        View Tasks
-                    </button>
-                </a>
+			<option>Low</option>
 
-            </div>
+		</select> <select name="status">
 
-        </div>
+			<option value="">Status</option>
 
-    </div>
+			<option>Pending</option>
+
+			<option>In Progress</option>
+
+			<option>Completed</option>
+
+		</select> <input type="date" name="deadline">
+
+		<button type="submit">Filter</button>
+
+	</form>
+
+
+	<!-- DASHBOARD CONTENT -->
+
+	<div class="dashboard-container">
+
+		<div class="welcome-box">
+
+			<h1>Welcome to Dashboard</h1>
+
+			<p>Manage your daily tasks efficiently, track deadlines, update
+				progress, and stay productive.</p>
+
+
+			<div class="button-group">
+
+				<a href="add_task.html">
+					<button>Add New Task</button>
+				</a> <a href="viewtask">
+					<button class="view-btn">View Tasks</button>
+				</a> <a href="dashboard">
+					<button class="stats-btn">View Statistics</button>
+				</a>
+
+			</div>
+
+		</div>
+
+	</div>
 
 </body>
 </html>

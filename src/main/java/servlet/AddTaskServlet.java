@@ -16,10 +16,17 @@ public class AddTaskServlet extends HttpServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		HttpSession session = request.getSession();
+		HttpSession session = request.getSession(false);
 
+		if(session == null || session.getAttribute("user") == null)
+		{
+		    response.sendRedirect("login.html");
+		    return;
+		}
+		
 		int user_id =
 		(Integer)session.getAttribute("user_id");
+		
 		System.out.println(session.getAttribute("user_id"));
 		
 		String task_title = request.getParameter("task_title");

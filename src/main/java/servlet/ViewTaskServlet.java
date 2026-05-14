@@ -10,6 +10,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import model.Task;
 
 @WebServlet("/viewtask")
@@ -18,13 +19,23 @@ public class ViewTaskServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
+		HttpSession session = request.getSession(false);
+
+		if(session == null || session.getAttribute("user") == null)
+		{
+		    response.sendRedirect("login.html");
+		    return;
+		}
+		
 		response.setContentType("text/html");
 
 		PrintWriter out = response.getWriter();
 
 		TaskDao dao = new TaskDao();
 
-		ArrayList<Task> list = dao.getAllTasks();
+		int user_id =
+				(Integer)session.getAttribute("user_id");
+		ArrayList<Task> list = dao.getAllTasks(user_id);
 
 		out.println("<html>");
 		out.println("<head>");
@@ -54,6 +65,28 @@ public class ViewTaskServlet extends HttpServlet {
 		out.println(".update-btn:hover{background:#5563d6;}");
 
 		out.println(".delete-btn:hover{background:#e63939;}");
+		
+		out.println("@media(max-width:768px){");
+
+		out.println(".container{padding:15px;}");
+
+		out.println("table{font-size:12px;}");
+
+		out.println("th,td{padding:8px;}");
+
+		out.println("button{"
+		+ "width:100%;"
+		+ "margin-top:5px;"
+		+ "margin-right:0;}");
+
+		out.println("td{word-break:break-word;}");
+
+		out.println("body{padding:10px;}");
+
+		out.println("h1{font-size:24px;}");
+
+		out.println("}");
+
 
 		out.println("</style>");
 
